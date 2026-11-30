@@ -9,6 +9,7 @@
     "@ci:lint": "npm run lint",
     "@ci:test": "CI=true vitest --no-color",
     "build": "marko-run build",
+    "check": "marko-run build --output dist/check && mtc",
     "dev": "marko-run",
     "format": "eslint --format unix --fix .; prettier . --write --log-level=warn",
     "lint": "mtc && eslint --format unix . && prettier . --check --log-level=warn",

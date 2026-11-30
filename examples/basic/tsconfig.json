@@ -8,7 +8,7 @@
     "noEmit": true,
     "noImplicitOverride": true,
     "noUnusedLocals": true,
-    "outDir": "dist",
+    "outDir": "dist/check",
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,

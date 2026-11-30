@@ -7,12 +7,16 @@
     "marko": "^6.3.42"
   },
   "devDependencies": {
-    "@marko/run": "^0.11.12"
+    "@marko/run": "^0.11.12",
+    "@marko/type-check": "^3.2.0",
+    "@types/node": "^26.2.0",
+    "vite": "^8.2.1"
   },
   "private": true,
   "scripts": {
     "dev": "marko-run",
     "build": "marko-run build",
+    "check": "marko-run build --output dist/check && mtc",
     "preview": "marko-run preview",
     "start": "node --enable-source-maps ./dist/index.mjs"
   }
