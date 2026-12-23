@@ -1,7 +1,8 @@
 import Router from "url-router";
 
-const entries = import.meta.globEager(
-  "./pages/*(!(components/*)*/)*.(marko|js)"
+const entries = import.meta.glob(
+  ["./pages/**/*.{marko,js}", "!**/components/**"],
+  { eager: true }
 );
 const routes = {};
 
@@ -12,7 +13,7 @@ for (const entry in entries) {
       .replace(/^\.\/pages/, "") // remove ./pages prefix
       .replace(/\.[^\.]+$/, "") // remove extension
       .replace(/[/.]\$/g, "/:") // replace /$param and .$param with /:param
-      .replace(/(?:\/index)+(\/|$)/g, "/") // replace /index with /
+      .replace(/(?:\/index)+(?=\/|$)/g, "") || "/" // remove /index
   ] = (ctx) => {
     return new Response(entries[entry].default.stream(ctx), {
       status: 200,
