@@ -1,4 +1,4 @@
-const marked = require("marked");
+const { marked } = require("marked");
 
 module.exports = function(path, t) {
   const bodyText = removeIndentation(path.get("body.body.0.value").node);
