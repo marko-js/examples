@@ -25,7 +25,8 @@ if (NODE_ENV === "production") {
   // and forward requests to our http request handler.
   const { createServer } = await import("vite");
   const devServer = await createServer({
-    server: { middlewareMode: "ssr" },
+    appType: "custom",
+    server: { middlewareMode: true },
   });
   app = devServer.middlewares
     .use(async (req, res, next) => {

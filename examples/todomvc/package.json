@@ -4,11 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "marko": "^6.4.12",
+    "marko": "^6.6.1",
     "todomvc-app-css": "^2.4.3"
   },
   "devDependencies": {
-    "@marko/run": "^0.11.17"
+    "@marko/run": "^0.12.2"
   },
   "private": true,
   "scripts": {

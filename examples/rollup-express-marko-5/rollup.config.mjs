@@ -2,7 +2,7 @@ import fs from "fs";
 import { builtinModules } from "module";
 import nodeResolvePlugin from "@rollup/plugin-node-resolve";
 import commonjsPlugin from "@rollup/plugin-commonjs";
-import stylesPlugin from "@ironkinoko/rollup-plugin-styles";
+import stylesPlugin from "rollup-plugin-styler";
 import babelPlugin from "@rollup/plugin-babel";
 import jsonPlugin from "@rollup/plugin-json";
 import urlPlugin from "@rollup/plugin-url";
@@ -67,33 +67,34 @@ export default (async () => [
 
 function compiler(target, config) {
   const isBrowser = target === "browser";
-  const babelConfig = {
-    comments: false,
-    compact: false,
-    babelrc: false,
-    caller: { target }
-  };
+  const extensions = [".js", ".marko"];
 
   return {
     ...config,
     plugins: [
-      markoPlugin[target]({ babelConfig }),
+      markoPlugin[target](),
       nodeResolvePlugin({
         browser: isBrowser,
-        preferBuiltins: !isBrowser
+        preferBuiltins: !isBrowser,
+        extensions
       }),
-      commonjsPlugin(),
-      babelPlugin({
-        babelHelpers: "bundled",
-        ...babelConfig
-      }),
+      commonjsPlugin({ extensions }),
       jsonPlugin(),
       urlPlugin({
         publicPath,
         destDir: clientDist,
         fileName: assetFileNames
       }),
-      ...config.plugins
+      ...config.plugins,
+      // Last, as the plugins above turn everything into the JavaScript it reads.
+      babelPlugin({
+        babelHelpers: "bundled",
+        extensions,
+        comments: false,
+        compact: false,
+        babelrc: false,
+        caller: { target }
+      })
     ]
   };
 }
