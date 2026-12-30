@@ -1,5 +1,5 @@
 import zlib from "zlib";
-import vary from "vary";
+import { vary } from "vary";
 import accepts from "accepts";
 
 const lookup = {

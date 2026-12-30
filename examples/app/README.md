@@ -12,6 +12,7 @@ npm init marko -- --template app
 
 - `src/routes` — file-based pages, layouts, and handlers ([routing docs](https://github.com/marko-js/run/#file-based-routing))
 - `src/tags` — auto-discovered components, co-located with their tests and stories
+- `#/…` — imports from `src`, eg `#/util/format` (`imports` in `package.json`)
 
 ## Scripts
 

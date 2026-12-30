@@ -4,8 +4,7 @@ A game of tic-tac-toe against the computer, built with Marko and [@marko/run](ht
 
 ```
 npm init marko -- --template tic-tac-toe
-cd marko-app
-npm install
+cd my-app
 npm run dev
 ```
 

@@ -2,26 +2,35 @@
   "name": "marko-webpack-fastify",
   "description": "Sample app that demonstrates the power of building UI components using Marko and Webpack",
   "version": "1.0.0",
+  "imports": {
+    "#/*": [
+      "./src/*",
+      "./src/*.js"
+    ],
+    "#/services/users/load": {
+      "browser": "./src/services/users/load-browser.js",
+      "default": "./src/services/users/load.js"
+    }
+  },
   "dependencies": {
-    "@marko/fastify": "^1.1.1",
-    "@fastify/compress": "^6.1.0",
-    "@fastify/static": "^6.4.0",
-    "browserslist-useragent": "^3.1.4",
-    "fastify": "^4.1.0",
-    "marko": "^5.21.2",
+    "@marko/fastify": "^2.0.0",
+    "@fastify/compress": "^9.4.3",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.10",
+    "marko": "^5.44.4",
     "raptor-pubsub": "^1.0.5"
   },
   "devDependencies": {
-    "@marko/compiler": "^5.21.5",
-    "@marko/webpack": "^9.2.2",
-    "css-loader": "^6.7.1",
-    "css-minimizer-webpack-plugin": "^4.0.0",
-    "marked": "^3.0.8",
-    "mini-css-extract-plugin": "^2.6.1",
-    "spawn-server-webpack-plugin": "^6.2.2",
-    "webpack": "^5.73.0",
-    "webpack-cli": "^4.10.0",
-    "webpack-dev-server": "^4.9.2",
+    "@marko/compiler": "^5.48.0",
+    "@marko/webpack": "^11.0.0",
+    "css-loader": "^7.1.5",
+    "css-minimizer-webpack-plugin": "^8.0.0",
+    "marked": "^18.4.5",
+    "mini-css-extract-plugin": "^2.10.2",
+    "spawn-server-webpack-plugin": "^6.2.3",
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.5.0",
     "webpack-node-externals": "^3.0.0"
   },
   "private": true,

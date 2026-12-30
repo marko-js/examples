@@ -4,7 +4,7 @@ console.time("Start");
 let address;
 if (NODE_ENV === "production") {
   // In production, simply start up the fastify server.
-  const { app } = await import("./dist/index.js");
+  const { app } = await import("./dist/server/index.js");
   address = await app.listen({ port: PORT });
 } else {
   // In dev we'll start a Vite dev server in middleware mode,

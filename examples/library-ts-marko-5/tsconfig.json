@@ -1,21 +1,24 @@
 {
-  "include": ["src/**/*"],
+  "include": ["src/**/*", ".storybook/*"],
+  "contentMappers": [
+    {
+      "package": "@marko/language-tools",
+      "extensions": [".marko", ".module.css"]
+    }
+  ],
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
-    "incremental": true,
     "lib": ["dom", "ESNext"],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "noEmit": true,
     "noImplicitOverride": true,
     "noUnusedLocals": true,
-    "outDir": "dist",
     "resolveJsonModule": true,
-    "rootDir": "src",
     "skipLibCheck": true,
     "strict": true,
     "target": "ESNext",
-    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
-    "types": ["vite/client", "vitest/globals", "@vitest/browser/matchers"],
+    "types": ["vite/client", "vitest/globals", "vitest/browser"],
     "verbatimModuleSyntax": true
   }
 }

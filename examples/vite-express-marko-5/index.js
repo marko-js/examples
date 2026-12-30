@@ -33,8 +33,8 @@ if (NODE_ENV === devEnv) {
   });
 } else {
   app
-    .use("/assets", express.static("dist/assets")) // Serve assets generated from vite.
-    .use((await import("./dist/index.js")).router);
+    .use("/assets", express.static("dist/client/assets")) // Serve assets generated from vite.
+    .use((await import("./dist/server/index.js")).router);
 }
 
 await once(app.listen(PORT), "listening");

@@ -1,13 +1,13 @@
-import type { Meta, Story } from "@storybook/marko";
+import preview from "#storybook/preview";
 
-import Template, { type Input } from "./index.marko";
+import Template from "./index.marko";
 
-export default {
+const meta = preview.meta({
   title: "CharCount",
   component: Template,
   args: { name: "message", max: 50, placeholder: "Say hello…" },
-} as Meta<Input>;
+});
 
-export const Default: Story<Input> = { args: {} };
+export const Default = meta.story();
 
-export const ShortLimit: Story<Input> = { args: { max: 10 } };
+export const ShortLimit = meta.story({ args: { max: 10 } });

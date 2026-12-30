@@ -1,5 +1,11 @@
 {
-  "include": ["src/**/*"],
+  "include": ["src/**/*", ".marko-run/*", ".storybook/*"],
+  "contentMappers": [
+    {
+      "package": "@marko/language-tools",
+      "extensions": [".marko", ".module.css"]
+    }
+  ],
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
     "lib": ["dom", "ESNext"],
@@ -13,6 +19,6 @@
     "strict": true,
     "target": "ESNext",
     "verbatimModuleSyntax": true,
-    "types": ["vite/client", "vitest/globals", "@vitest/browser/matchers"]
+    "types": ["vite/client", "vitest/globals", "vitest/browser"]
   }
 }
