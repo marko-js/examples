@@ -20,7 +20,7 @@ Create a project from this example, then start the development server:
 
 ```bash
 npm init marko -- --template color-picker
-cd ./marko-app
+cd my-app
 npm run dev
 ```
 
@@ -206,15 +206,17 @@ export interface Input {
         }
       />
     </for>
-    <input/$hexInput
+    <let/hex="">
+    <input
       aria-label="Hex value"
       placeholder="Hex value"
-      onInput() {
-        const { value } = $hexInput();
-        const hex = value.startsWith("#") ? value : `#${value}`;
+      value=hex
+      valueChange(value) {
+        hex = value;
+        const color = value.startsWith("#") ? value : `#${value}`;
 
-        if (isHexColor(hex)) {
-          input.colorChange(hex);
+        if (isHexColor(color)) {
+          input.colorChange(color);
         }
       }
     >
@@ -226,7 +228,7 @@ static function isHexColor(value: string) {
 }
 ```
 
-`<input/$hexInput>` gives the input an element reference, so the handler reads the typed value with `$hexInput()`. The `static function` is defined once for the module rather than for each render. The footer's styles live in `style.css` next to `index.marko`, which Marko picks up automatically:
+`<let/hex>` holds the typed text. `valueChange` is called with the new text on each edit, so the handler stores it and reports it once it is a full hex color. The `static function` is defined once for the module rather than for each render. The footer's styles live in `style.css` next to `index.marko`, which Marko picks up automatically:
 
 **src/tags/color-picker-footer/style.css**
 
@@ -262,7 +264,7 @@ Now `<color-picker>` holds the selected color in a `<let>` and passes it to both
 **src/tags/color-picker/index.marko**
 
 ```marko
-import { defaultColors } from "../../util/default-colors";
+import { defaultColors } from "#/util/default-colors";
 
 export interface Input {
   colors?: string[];
@@ -298,7 +300,7 @@ export const defaultColors = [
 ];
 ```
 
-Modules are imported with the usual `import` syntax at the top of a template.
+Modules are imported with the usual `import` syntax at the top of a template. `#/` stands for the `src` folder, as set up by `imports` in `package.json`.
 
 Congratulations, the color picker is done! Click a swatch or type a hex value such as `ff8800` to change the header.
 

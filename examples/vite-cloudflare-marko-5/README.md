@@ -1,19 +1,26 @@
 Marko w/ Vite + Cloudflare Workers
 ==================================
 
-** Requires Node >= 18 for the development server! **
-
 ## Getting Started
+Requires Node 22.19 or later.
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Production Preview
-First you'll need to authenticate with `cloudflare` and install the [`wrangler cli`](https://developers.cloudflare.com/workers/cli-wrangler). If you've not already done this, follow [the cloudflare workers getting started guide through step 3](https://developers.cloudflare.com/workers/get-started/guide#3-configure-the-workers-cli).
+The [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) runs the worker in Cloudflare's runtime, in development and in the preview.
 
+## Production Preview
 ```bash
 npm run preview
+```
+
+## Deploy
+Sign in with `npx cf auth login`, then set the worker's name in `cloudflare.config.ts`.
+
+```bash
+npm run deploy
 ```
 
 ## Routing

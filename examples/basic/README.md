@@ -4,8 +4,7 @@
 
 ```
 npm init marko -- --template basic
-cd marko-app
-npm install
+cd my-app
 npm run dev
 ```
 

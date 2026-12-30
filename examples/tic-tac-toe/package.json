@@ -4,16 +4,19 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "marko": "^6.4.12"
+    "marko": "^6.6.2"
   },
   "devDependencies": {
-    "@marko/run": "^0.11.17"
+    "@marko/language-tools": "^4.0.0",
+    "@marko/run": "^0.12.4",
+    "typescript": "^7.1.2"
   },
   "private": true,
   "scripts": {
     "dev": "marko-run",
     "build": "marko-run build",
     "preview": "marko-run preview",
-    "start": "node --enable-source-maps ./dist/index.mjs"
+    "start": "node --enable-source-maps ./dist/index.mjs",
+    "type-check": "tsc --runExternalCode"
   }
 }

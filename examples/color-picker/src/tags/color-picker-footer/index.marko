@@ -14,15 +14,17 @@ export interface Input {
         }
       />
     </for>
-    <input/$hexInput
+    <let/hex="">
+    <input
       aria-label="Hex value"
       placeholder="Hex value"
-      onInput() {
-        const { value } = $hexInput();
-        const hex = value.startsWith("#") ? value : `#${value}`;
+      value=hex
+      valueChange(value) {
+        hex = value;
+        const color = value.startsWith("#") ? value : `#${value}`;
 
-        if (isHexColor(hex)) {
-          input.colorChange(hex);
+        if (isHexColor(color)) {
+          input.colorChange(color);
         }
       }
     >

@@ -5,6 +5,9 @@ export default defineConfig({
   plugins: [marko()],
   build: {
     sourcemap: true, // Generate sourcemaps for all builds.
-    emptyOutDir: false, // Avoid server & client deleting files from each other.
+  },
+  environments: {
+    ssr: { input: "./src/index.js", build: { outDir: "dist/server" } },
+    client: { build: { outDir: "dist/client" } },
   },
 });

@@ -3,5 +3,5 @@
     "state": "static-text",
     "preserveWhitespace": true
   },
-  "code-generator": "./code-generator"
+  "translate": "./translate"
 }

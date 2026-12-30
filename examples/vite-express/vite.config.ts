@@ -4,9 +4,11 @@ import marko from "@marko/vite";
 
 export default defineConfig({
   build: {
-    ssr: "./src/index.ts",
     sourcemap: true, // Generate sourcemaps for all builds.
-    emptyOutDir: false, // Avoid server & client deleting files from each other.
+  },
+  environments: {
+    ssr: { input: "./src/index.ts", build: { outDir: "dist/server" } },
+    client: { build: { outDir: "dist/client" } },
   },
   plugins: [
     marko(),

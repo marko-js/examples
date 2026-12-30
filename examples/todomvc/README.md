@@ -4,8 +4,7 @@ A [TodoMVC](https://todomvc.com) app built with Marko and [@marko/run](https://g
 
 ```
 npm init marko -- --template todomvc
-cd marko-app
-npm install
+cd my-app
 npm run dev
 ```
 

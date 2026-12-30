@@ -1,20 +1,20 @@
 {
   "include": ["src/**/*"],
+  "contentMappers": [
+    { "package": "@marko/language-tools", "extensions": [".marko"] }
+  ],
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
-    "incremental": true,
     "lib": ["dom", "ESNext"],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "noEmit": true,
     "noImplicitOverride": true,
     "noUnusedLocals": true,
-    "outDir": "dist",
     "resolveJsonModule": true,
-    "rootDir": "src",
     "skipLibCheck": true,
     "strict": true,
     "target": "ESNext",
-    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
     "types": ["vite/client"],
     "verbatimModuleSyntax": true
   }

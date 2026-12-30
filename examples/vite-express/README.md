@@ -6,8 +6,7 @@ This example showcases Marko with [Express](https://expressjs.com/) and [Vite](h
 
 ```
 npm init marko -- --template vite-express
-cd marko-app
-npm install
+cd my-app
 npm run dev
 ```
 

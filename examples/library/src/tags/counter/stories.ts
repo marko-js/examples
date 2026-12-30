@@ -1,8 +1,8 @@
-import type { Meta, Story } from "@storybook/marko";
+import preview from "#storybook/preview";
 
-import Template, { type Input } from "./index.marko";
+import Template from "./index.marko";
 
-export default {
+const meta = preview.meta({
   title: "Counter",
   component: Template,
   argTypes: {
@@ -12,14 +12,12 @@ export default {
       },
     },
   },
-} as Meta<Input>;
+});
 
-export const Default: Story<Input> = {
-  args: {},
-};
+export const Default = meta.story();
 
-export const Double: Story<Input> = {
+export const Double = meta.story({
   args: {
     multiplier: 2,
   },
-};
+});

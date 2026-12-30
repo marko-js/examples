@@ -1,5 +1,8 @@
 {
-  "include": ["src/**/*"],
+  "include": ["src/**/*", ".marko-run/*"],
+  "contentMappers": [
+    { "package": "@marko/language-tools", "extensions": [".marko"] }
+  ],
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
     "lib": ["dom", "ESNext"],

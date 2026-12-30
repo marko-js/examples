@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*"],
+  "exclude": ["**/*.test.ts", "**/stories.ts", "**/*.stories.ts"],
+  "compilerOptions": {
+    "declaration": true,
+    "incremental": true,
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
+  }
+}
