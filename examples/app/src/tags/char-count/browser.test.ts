@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@marko/testing-library";
+import { render } from "@marko/vitest";
 import { composeStories } from "@storybook/marko";
 
 import * as stories from "./stories";
@@ -6,16 +6,12 @@ import * as stories from "./stories";
 const { Default } = composeStories(stories);
 
 test("counts remaining characters as you type", async () => {
-  await render(Default);
-  const $input = screen.getByRole("textbox");
+  const screen = await render(Default);
+  const $count = screen.getByText(/characters left/);
 
-  expect(screen.getByText(/characters left/)).toHaveTextContent(
-    "50 characters left",
-  );
+  await expect.element($count).toHaveTextContent("50 characters left");
 
-  await fireEvent.input($input, { target: { value: "hello" } });
+  await screen.getByRole("textbox").fill("hello");
 
-  expect(screen.getByText(/characters left/)).toHaveTextContent(
-    "45 characters left",
-  );
+  await expect.element($count).toHaveTextContent("45 characters left");
 });

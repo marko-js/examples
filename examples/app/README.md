@@ -18,6 +18,6 @@ npm init marko -- --template app
 
 - `npm run dev` — start the dev server
 - `npm run build` then `npm start` — build and run the production server
-- `npm test` — run tests with Vitest
+- `npm test` — run tests with Vitest (the first time, run `npx playwright install chromium`)
 - `npm run storybook` — develop components in Storybook
 - `npm run lint` / `npm run format` — type-check, lint, and format

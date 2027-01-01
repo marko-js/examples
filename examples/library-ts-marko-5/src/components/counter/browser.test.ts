@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@marko/testing-library";
+import { render } from "@marko/vitest";
 import { composeStories } from "@storybook/marko";
 
 import * as stories from "./stories";
@@ -6,25 +6,25 @@ import * as stories from "./stories";
 const { Default, Double } = composeStories(stories);
 
 test("Default", async () => {
-  const { emitted } = await render(Default);
+  const screen = await render(Default);
   const $btn = screen.getByRole("button");
 
-  expect($btn).toHaveTextContent("0");
+  await expect.element($btn).toHaveTextContent("0");
 
-  await fireEvent.click($btn);
+  await $btn.click();
 
-  expect($btn).toHaveTextContent("1");
-  expect(emitted("increment")).toHaveLength(1);
+  await expect.element($btn).toHaveTextContent("1");
+  expect(screen.emitted("increment")).toHaveLength(1);
 });
 
 test("Double", async () => {
-  const { emitted } = await render(Double);
+  const screen = await render(Double);
   const $btn = screen.getByRole("button");
 
-  expect($btn).toHaveTextContent("0");
+  await expect.element($btn).toHaveTextContent("0");
 
-  await fireEvent.click($btn);
+  await $btn.click();
 
-  expect($btn).toHaveTextContent("2");
-  expect(emitted("increment")).toHaveLength(1);
+  await expect.element($btn).toHaveTextContent("2");
+  expect(screen.emitted("increment")).toHaveLength(1);
 });

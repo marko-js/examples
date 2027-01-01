@@ -1,5 +1,6 @@
 .DS_Store
 .env
+.vitest
 .vscode/settings.json
 *.log
 *.tsbuildinfo

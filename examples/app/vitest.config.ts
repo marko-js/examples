@@ -1,4 +1,5 @@
 import marko from "@marko/vite";
+import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 const isCI = !!process.env.CI;
 
@@ -26,10 +27,9 @@ export default defineConfig({
           name: "browser",
           browser: {
             enabled: true,
+            headless: true,
+            provider: playwright(),
             instances: [{ browser: "chromium" }],
-            provider: isCI
-              ? (await import("@vitest/browser-playwright")).playwright()
-              : (await import("@vitest/browser-preview")).preview(),
           },
           include: ["src/**/{,*.}browser.test.ts"],
         },
