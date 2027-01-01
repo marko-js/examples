@@ -1,8 +1,10 @@
 .DS_Store
 .env
+.vitest
 .vscode/settings.json
 *.log
 *.tgz
+*.tsbuildinfo
 coverage
 dist
 node_modules
