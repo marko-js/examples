@@ -3,11 +3,11 @@
   "description": "Sample app that demonstrates the power of building UI components using Marko, Vite, and Express",
   "version": "1.0.0",
   "dependencies": {
-    "marko": "^6.6.2"
+    "marko": "^6.7.0"
   },
   "devDependencies": {
-    "@marko/language-tools": "^4.0.0",
-    "@marko/vite": "^7.0.1",
+    "@marko/language-tools": "^4.0.1",
+    "@marko/vite": "^7.1.1",
     "@types/express": "^5.0.6",
     "cross-env": "^10.1.0",
     "express": "^5.3.0",
