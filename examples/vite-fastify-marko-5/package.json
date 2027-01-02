@@ -7,13 +7,13 @@
     "@fastify/static": "^11.0.0",
     "@marko/fastify": "^2.0.0",
     "fastify": "^5.12.10",
-    "marko": "^5.44.4"
+    "marko": "^5.44.5"
   },
   "devDependencies": {
-    "@marko/compiler": "^5.48.0",
-    "@marko/vite": "^7.0.1",
+    "@marko/compiler": "^5.49.0",
+    "@marko/vite": "^7.1.1",
     "cross-env": "^10.1.0",
-    "postcss-preset-env": "^11.6.3",
+    "postcss-preset-env": "^11.6.4",
     "vite": "^8.4.6"
   },
   "private": true,

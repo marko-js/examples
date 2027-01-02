@@ -16,11 +16,11 @@
     "@marko/express": "^2.1.1",
     "compression": "^1.8.2",
     "express": "^5.3.0",
-    "marko": "^5.44.2",
+    "marko": "^5.44.5",
     "raptor-pubsub": "^1.0.5"
   },
   "devDependencies": {
-    "@marko/compiler": "^5.48.0",
+    "@marko/compiler": "^5.49.0",
     "@marko/webpack": "^11.0.0",
     "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^8.0.0",

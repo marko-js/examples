@@ -4,12 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
-    "marko": "^6.6.2"
+    "marko": "^6.7.0"
   },
   "devDependencies": {
-    "@marko/language-tools": "^4.0.0",
-    "@marko/run": "^0.12.4",
-    "typescript": "^7.1.2"
+    "@marko/language-tools": "^4.0.1",
+    "@marko/run": "^0.12.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "private": true,
   "imports": {
